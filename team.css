@@ -1,0 +1,42 @@
+.team-profile {
+  padding-block: clamp(48px, 7vw, 96px);
+  background: var(--mist);
+}
+.team-profile h2 {
+  margin-bottom: 24px;
+  color: var(--deep);
+  font: 400 clamp(40px, 6vw, 64px)/1.03 var(--serif);
+}
+html[lang=ko] .team-profile h2,
+html[lang=zh-HK] .team-profile h2 {
+  font: 700 clamp(30px, 5vw, 48px)/1.2 var(--sans);
+}
+.team-profile-card {
+  max-width: 620px;
+  overflow: hidden;
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.team-profile-card img {
+  width: 100%;
+  height: auto;
+}
+.team-profile-copy {
+  align-content: center;
+  padding: clamp(22px, 4vw, 44px);
+}
+.team-profile-copy h3 {
+  color: var(--deep);
+  font: 400 42px/1.1 var(--serif);
+}
+.team-profile-copy p {
+  margin-top: 5px;
+  color: var(--muted);
+}
+@media (min-width: 760px) {
+  .team-profile-card {
+    grid-template-columns: 240px 1fr;
+  }
+}
