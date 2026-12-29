@@ -64,41 +64,21 @@
     });
   }
 
-  // Sydney calendar dates: inclusive start, exclusive end.
-  const timed = document.querySelectorAll('[data-from], [data-until]');
-  if (timed.length) {
-    const calendar = new Intl.DateTimeFormat('en-AU', {
-      timeZone: 'Australia/Sydney', year: 'numeric', month: '2-digit', day: '2-digit'
-    });
-    function refreshOffers() {
-      const parts = Object.fromEntries(calendar.formatToParts(new Date()).map(p => [p.type, p.value]));
-      const today = [parts.year, parts.month, parts.day].join('-');
-      timed.forEach(el => {
-        const { from, until } = el.dataset;
-        el.hidden = Boolean((from && today < from) || (until && today >= until));
-      });
-      document.documentElement.classList.toggle('xmas-on', !!document.querySelector('.xmas[data-until]:not([hidden])'));
-    }
-    refreshOffers();
-    window.addEventListener('pageshow', refreshOffers);
-    document.addEventListener('visibilitychange', refreshOffers);
-    setInterval(refreshOffers, 30000);
-  }
-  document.querySelectorAll('.xmas-toggle').forEach(xmasToggle => {
-    const panel = document.getElementById(xmasToggle.getAttribute('aria-controls'));
-    const more = xmasToggle.querySelector('.xmas-more');
+  document.querySelectorAll('.promo-toggle').forEach(promoToggle => {
+    const panel = document.getElementById(promoToggle.getAttribute('aria-controls'));
+    const more = promoToggle.querySelector('.promo-more');
     function setOpen(open) {
-      xmasToggle.setAttribute('aria-expanded', String(open));
+      promoToggle.setAttribute('aria-expanded', String(open));
       panel.hidden = !open;
-      more.textContent = open ? xmasToggle.dataset.less : xmasToggle.dataset.more;
+      more.textContent = open ? promoToggle.dataset.less : promoToggle.dataset.more;
     }
-    xmasToggle.addEventListener('click', () => setOpen(xmasToggle.getAttribute('aria-expanded') !== 'true'));
+    promoToggle.addEventListener('click', () => setOpen(promoToggle.getAttribute('aria-expanded') !== 'true'));
     // The card on the hero photo opens the same panel and brings it into view.
-    const card = document.querySelector(`.xmas-card[aria-controls="${panel.id}"]`);
+    const card = document.querySelector(`.promo-card[aria-controls="${panel.id}"]`);
     if (card) card.addEventListener('click', () => {
       setOpen(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      xmasToggle.focus({ preventScroll: true });
+      promoToggle.focus({ preventScroll: true });
     });
   });
 
