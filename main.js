@@ -64,21 +64,27 @@
     });
   }
 
-  // Christmas offers: each part shows only before its data-until date in Sydney, so it disappears on its own.
-  const timed = document.querySelectorAll('[data-until]');
+  // Sydney calendar dates: inclusive start, exclusive end.
+  const timed = document.querySelectorAll('[data-from], [data-until]');
   if (timed.length) {
-    let today;
-    try {
-      today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-    } catch (_) {
-      today = new Date().toISOString().slice(0, 10);
+    const calendar = new Intl.DateTimeFormat('en-AU', {
+      timeZone: 'Australia/Sydney', year: 'numeric', month: '2-digit', day: '2-digit'
+    });
+    function refreshOffers() {
+      const parts = Object.fromEntries(calendar.formatToParts(new Date()).map(p => [p.type, p.value]));
+      const today = [parts.year, parts.month, parts.day].join('-');
+      timed.forEach(el => {
+        const { from, until } = el.dataset;
+        el.hidden = Boolean((from && today < from) || (until && today >= until));
+      });
+      document.documentElement.classList.toggle('xmas-on', !!document.querySelector('.xmas[data-until]:not([hidden])'));
     }
-    timed.forEach(el => { el.hidden = !(today < el.dataset.until); });
+    refreshOffers();
+    window.addEventListener('pageshow', refreshOffers);
+    document.addEventListener('visibilitychange', refreshOffers);
+    setInterval(refreshOffers, 30000);
   }
-  const xmasToggle = document.querySelector('.xmas-toggle');
-  if (xmasToggle && !xmasToggle.closest('.xmas').hidden) {
-    // While the offers run, the logo wears a Santa hat (style.css).
-    document.documentElement.classList.add('xmas-on');
+  document.querySelectorAll('.xmas-toggle').forEach(xmasToggle => {
     const panel = document.getElementById(xmasToggle.getAttribute('aria-controls'));
     const more = xmasToggle.querySelector('.xmas-more');
     function setOpen(open) {
@@ -88,13 +94,13 @@
     }
     xmasToggle.addEventListener('click', () => setOpen(xmasToggle.getAttribute('aria-expanded') !== 'true'));
     // The card on the hero photo opens the same panel and brings it into view.
-    const card = document.querySelector('.xmas-card');
+    const card = document.querySelector(`.xmas-card[aria-controls="${panel.id}"]`);
     if (card) card.addEventListener('click', () => {
       setOpen(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       xmasToggle.focus({ preventScroll: true });
     });
-  }
+  });
 
   // Presentation only: header shadow, floating booking bar after the first screen, scroll reveals.
   const header = document.getElementById('site-header');

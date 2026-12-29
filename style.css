@@ -374,3 +374,23 @@ html[lang=en] .xmas-card-copy small{text-transform:uppercase;letter-spacing:.12e
   .xmas-toggle::after{animation:snow 26s linear infinite}
 }
 @keyframes snow{to{transform:translateY(120px)}}
+
+/* Selected services from January 2027 */
+.xmas-card[hidden]{display:none!important}
+.special .xmas-toggle::before,.special .xmas-toggle::after{content:none}
+.special .xmas-tag,.special-mark{background:var(--blue);color:white}
+.special .xmas-panel{color:var(--deep)}
+.special h2{font-size:clamp(23px,3vw,38px);margin:8px 0 18px;text-wrap:balance}
+.special-list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;list-style:none;padding:0}
+.special-list li{background:var(--mist);border-radius:14px;padding:16px;font-weight:600;text-align:center;word-break:keep-all}
+.special-mark{display:grid;place-items:center;grid-row:span 2;border-radius:50%;width:58px;height:58px;font:600 19px var(--sans)}
+.special .xmas-card-copy small,.special.xmas-note{color:var(--deep)}
+.special.xmas-note{background:var(--mist);margin-top:6px}
+.special .xmas-card-copy strong{word-break:keep-all}
+@media(max-width:900px){.special-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){
+  .special-list li{padding:12px 6px;font-size:14px}
+  .special .xmas-tag{display:none}
+  .special .xmas-toggle{font-size:13px;gap:3px 8px}
+  .special .xmas-card-copy strong{font-size:15px}
+}
