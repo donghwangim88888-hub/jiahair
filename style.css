@@ -366,3 +366,26 @@ html[lang=en] .promo-card-copy small{text-transform:uppercase;letter-spacing:.12
  .promo-card{padding:14px;column-gap:14px}
  .special-mark{width:60px;font-size:22px}
 }
+
+/* New Year banner: motion stays inside the decorative SVG. */
+.promo-toggle{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 110%,#244768,transparent 70%),#081931;min-height:84px;display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;gap:3px 24px;padding:12px 0 14px;border-bottom:1px solid #deb774}
+.promo-toggle::before,.promo-toggle::after{content:"";position:absolute;inset:0 auto 0 0;width:min(31vw,calc((100% - 525px)/2),375px);background:url("new-year-gold.svg") left center/100% 100% no-repeat;z-index:-1;pointer-events:none}
+.promo-toggle::after{left:auto;right:0;transform:scaleX(-1)}
+.promo-tag,html[lang=en] .promo-tag{font-size:11px;letter-spacing:.2em;grid-column:1;line-height:1.5}
+.promo-tag::before,.promo-tag::after{color:#ffd891}
+.promo-text{grid-column:1;line-height:1.2;font-size:20px;font-weight:600;text-wrap:balance}
+html[lang=en] .promo-text{font:normal 24px/1.12 Georgia,serif}
+.promo-text b{color:#ffe0a0;font-weight:inherit}
+.promo-more{grid-column:2;grid-row:1/3;border:1px solid #dfbb7c99;border-radius:30px;padding:7px 15px;font-size:13px;color:#ffe2ae}
+@media(max-width:1050px){.promo-toggle::before,.promo-toggle::after{width:calc((100% - 505px)/2);background-size:100% 100%}}
+@media(max-width:760px){
+.promo-toggle{min-height:76px;gap:5px 10px;padding:12px 0}
+.promo-toggle::before,.promo-toggle::after{width:calc((100% - 144px)/2);height:33px;top:2px;background-size:100% 100%;background-position:left center;-webkit-mask-image:linear-gradient(black 68%,transparent);mask-image:linear-gradient(black 68%,transparent)}
+.promo-tag,html[lang=en] .promo-tag{grid-column:1/3;font-size:10px}
+.promo-more{grid-column:2;grid-row:2;border:none;font-size:11px;padding:2px 0;gap:5px}
+.promo-text{font-size:clamp(11px,3.43vw,17px)}
+html[lang=en] .promo-text{font-size:clamp(14px,4.35vw,21px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .promo-toggle::before,.promo-toggle::after{background-image:url("new-year-still.svg")}
+}
